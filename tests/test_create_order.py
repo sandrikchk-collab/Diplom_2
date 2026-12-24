@@ -50,3 +50,4 @@ class TestCreateOrder:
         response = OrderApi.create([INVALID_INGREDIENT_HASH], registered_user['access_token'])
 
         assert response.status_code == 500
+        assert 'Internal Server Error' in response.text
